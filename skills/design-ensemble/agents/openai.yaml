@@ -1,0 +1,4 @@
+interface:
+  display_name: "Design Ensemble · UI 设计"
+  short_description: "识别界面用户和任务，在对话中了解偏好、看图调整并验证交互"
+  default_prompt: "用 $design-ensemble 设计这个页面。先判断谁在什么场景下使用，先了解我的设想，再给我看样图，按反馈继续。"

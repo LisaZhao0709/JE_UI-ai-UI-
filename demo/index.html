@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-Hans"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>南岸电影社 · 周六票房手记</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#e9e8dd;color:#123e36;font:16px/1.55 "Segoe UI","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1260px;margin:auto;padding:3vw 5vw}header,footer,.flex{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+header{padding-bottom:22px}header strong{font-size:22px}small,footer{font-size:14px}button{background:none;color:inherit;font:inherit;border:0;cursor:pointer;min-height:44px;touch-action:manipulation}button:focus-visible{outline:3px solid #a13617;outline-offset:3px}button:hover{text-decoration:underline;text-underline-offset:5px}
+.ticket{display:grid;grid-template-columns:1fr 28%;background:#103e35;color:#f8f5e6;position:relative;mask:radial-gradient(circle at 72% 0,transparent 12px,black 13px) top/100% 51% no-repeat,radial-gradient(circle at 72% 100%,transparent 12px,black 13px) bottom/100% 51% no-repeat}
+section,aside{padding:32px clamp(20px,3vw,44px)}aside{border-left:2px dashed #e9e8dd80;background:#1c5044;display:flex;flex-direction:column;justify-content:center}
+h1,h2,p{margin:0}h1{font:700 clamp(28px,3.1vw,46px)/1.35 STSong,SimSun,serif;margin:12px 0 16px;text-wrap:balance}section p{color:#c6ded5}aside b{font:500 clamp(58px,7vw,100px)/1.1 Georgia;color:#ffdf8f}
+section button{margin-top:22px;padding:8px 18px;background:#ffdf8f;color:#15372f;border-radius:5px;font-weight:600}section button:focus-visible{outline-color:white}
+.flex{margin:28px 0 12px}h2{font-size:21px}.key{display:inline-block;height:10px;width:24px;background:#236859;margin-right:6px}.tick{border-left:2px dashed #18372d;margin:0 10px 0 18px}
+.row{width:100%;display:grid;grid-template-columns:68px 1fr 3fr 72px 84px;align-items:center;text-align:left;gap:18px;padding:19px 14px;border-top:1px solid #123e3638}
+.row:hover,.row:focus-visible{background:#ffffff80}.row b{font-size:19px}.row time{font-family:Consolas,monospace}.row strong,.row span:last-child{text-align:right}.bar{position:relative;background:#d6d8cc;height:16px}.bar i{display:block;background:#236859;height:100%}.bar em{position:absolute;top:-5px;bottom:-5px;border-left:2px dashed #15372f;filter:drop-shadow(1px 0 white)}
+.low{color:#9c341c}.low i{background:#c9532f}footer{border-top:1px solid #123e3638;padding-top:18px;color:#365a50}kbd{font:inherit;border:1px solid #87978c;padding:2px 5px;border-radius:4px}
+dialog{width:min(460px,92%);border:0;padding:24px;background:#fffdf4;color:inherit;border-radius:10px;overscroll-behavior:contain}dialog::backdrop{background:#021e19a8}dialog .flex{margin:0 0 12px}dialog button{border:1px solid #748f86;padding:6px 12px;border-radius:5px}dialog h2{font-size:24px}article{margin:22px 0}article b{font-size:30px}.meter{height:12px;background:#e9e8dd;margin:12px 0 18px}.meter i{display:block;height:100%;background:#236859}
+@media(prefers-reduced-motion:no-preference){body.mouse button{transition:transform 160ms cubic-bezier(.23,1,.32,1)}body.mouse button:not(.row):active{transform:scale(.97)}body.mouse dialog{transition:opacity 200ms,transform 200ms cubic-bezier(.23,1,.32,1),display 200ms allow-discrete,overlay 200ms allow-discrete;opacity:0;transform:translateY(12px) scale(.97)}body.mouse dialog[open]{opacity:1;transform:none;transition-duration:250ms}@starting-style{body.mouse dialog[open]{opacity:0;transform:translateY(12px) scale(.97)}}}
+@media(max-width:760px){main{padding:20px}header strong{font-size:18px}header{padding-bottom:14px}header small{font-size:12px}.ticket{display:block;mask:none}section{padding:22px}aside{display:flex;flex-direction:row;justify-content:space-between;align-items:center;border:0;border-top:2px dashed #e9e8dd80;padding:12px 20px}aside b{font-size:36px}aside small{font-size:12px}.row{grid-template-columns:48px 1fr 58px 62px;padding:12px 0;gap:8px;font-size:14px}.row b{font-size:16px}.bar{grid-row:2;grid-column:1/-1;height:10px}.bar em{top:-3px;bottom:-3px}.flex{margin:20px 0 10px}footer{line-height:2}.keys{display:none}}
+.row>*{pointer-events:none}.row:hover{text-decoration:none;background:#fff9}.row b{display:flex;flex-wrap:wrap;align-items:center;gap:5px 10px}.flag{background:#993518;color:white;font:500 13px/1.6 "Microsoft YaHei",sans-serif;padding:1px 6px;border-radius:4px}.low{color:inherit}section{align-self:center}article table{width:100%;border-collapse:collapse}article th,article td{padding:10px 0;border-bottom:1px solid #d6d8cc;text-align:right;font-weight:400}article th:first-child{text-align:left}article thead{color:#365a50}
+.flag{white-space:nowrap}
+@media(min-width:761px){.row{grid-template-columns:68px minmax(124px,1fr) 3fr 72px 84px}}
+@media(max-width:365px){.row{grid-template-columns:44px 1fr 46px 52px;gap:5px}.flag{font-size:11px;padding:1px 3px}dialog{padding:14px}article table{font-size:14px}}
+</style>
+<main><header><strong>南岸电影社</strong><small>12 月 26 日　周六　1 号厅</small></header>
+<div class="ticket"><section><h1>周六售票统计</h1><p>比上周六多售 30 张（+10.4%）</p></section><aside><span>已售票数</span><b>318</b><small>上周六 288 张</small></aside></div>
+<div class="flex"><h2>分场售票</h2><small><i class="key"></i>本周六<i class="tick"></i>上周六</small></div>
+<div id="list" role="group" aria-label="选择场次"></div>
+<footer><span>每场 120 座　模拟数据</span></footer></main>
+<dialog aria-labelledby="title"><div class="flex"><h2 id="title"></h2><button id="closeBtn">关闭</button></div><article aria-live="polite"></article><div class="flex"><button id="prev">上一场</button><button id="next">下一场</button></div><small class="keys">← 上一场　→ 下一场</small></dialog>
+<script>
+const $=q=>document.querySelector(q),d=$('dialog'),rows=[['13:10','海风来信',96,84],['15:40','南方慢车',42,54],['18:30','银幕之外',114,96],['21:05','午夜航线',66,54]]
+const limit=40,capacity=120,signed=x=>(x>0?'+':'')+x
+let selected=0
+function show(i){
+selected=(i+4)%4
+const [time,name,n,old]=rows[selected]
+$('#title').textContent=time+'　'+name
+$('article').innerHTML=`<b>余 ${capacity-n} 座</b><table><thead><tr><th>指标</th><th>本周六</th><th>上周六</th><th>变化</th></tr></thead><tbody><tr><th>售票数</th><td>${n} 张</td><td>${old} 张</td><td>${signed(n-old)} 张</td></tr><tr><th>上座率</th><td>${n/1.2}%</td><td>${old/1.2}%</td><td>${signed((n-old)/1.2)} 个百分点</td></tr></tbody></table>`
+if(!d.open)d.showModal()
+}
+const buttons=rows.map(([t,name,n,old],i)=>{
+const b=document.createElement('button')
+const low=n*100/capacity<limit
+b.className='row'+(low?' low':'')
+b.innerHTML='<time>'+t+'</time><b>'+name+(low?'<span class="flag">上座率低于 '+limit+'%</span>':'')+'</b><span class="bar"><i style="width:'+n/1.2+'%"></i><em style="left:'+old/1.2+'%"></em></span><strong>'+n+' 张</strong><span>'+(n>old?'+':'')+(n-old)+' 张</span>'
+b.setAttribute('aria-label',t+name+(low?'，上座率低于 '+limit+'%':'')+'，本周'+n+'张，上周'+old+'张，查看详情')
+b.onclick=()=>show(i)
+b.onkeydown=e=>{if(e.altKey||e.metaKey||e.ctrlKey||e.isComposing)return;if(['ArrowDown','ArrowUp'].includes(e.key)){e.preventDefault();buttons[(i+(e.key==='ArrowDown'?1:3))%4].focus()}}
+$('#list').append(b);return b})
+
+$('#closeBtn').onclick=()=>d.close()
+$('#prev').onclick=()=>show(selected-1)
+$('#next').onclick=()=>show(selected+1)
+document.addEventListener('pointerdown',()=>document.body.classList.add('mouse'),true)
+document.addEventListener('keydown',()=>document.body.classList.remove('mouse'),true)
+d.onkeydown=e=>{if(e.altKey||e.ctrlKey||e.metaKey||e.isComposing)return;if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();show(selected+(e.key==='ArrowLeft'?-1:1))}}
+</script></html>

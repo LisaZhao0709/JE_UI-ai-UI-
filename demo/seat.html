@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="zh-Hans"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0d151d">
+<title>海风来信 · 选座购票 | 南岸电影社</title>
+<style>
+:root{color-scheme:dark;--bg:#0d151d;--ink:#f5f7fa;--sub:#bdc9d3;--gold:#ffda89;--line:#ffffff21;--pad:5%;--gap:8%;--sold:#364553;--free:#c1d7e6}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Segoe UI","Microsoft YaHei","PingFang SC",sans-serif;font-variant-numeric:tabular-nums;min-height:100svh;display:flex;flex-direction:column}
+h1,h2,p{margin:0}
+button{font:inherit;cursor:pointer;color:inherit;background:none;border:0;padding:0;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button:disabled{cursor:default}button:focus-visible{outline:3px solid #89deff;outline-offset:2px}
+header,main,.checkout{width:100%;max-width:1540px;padding-inline:var(--pad);margin-inline:auto}
+header,.brand,.location,.checkout,.total,.overview,.ticket,.selection,.legend,.when,.confirm,.top,.sum,.selected-seats,.legend span,.datebar{display:flex;align-items:center}
+header,.checkout,.overview,.datebar,.top,.sum{justify-content:space-between}
+header{height:78px;position:relative;z-index:1;flex-shrink:0}
+.brand{font-size:23px;font-weight:700;letter-spacing:1px;gap:12px}
+.brand svg{width:44px;fill:var(--gold)}
+.location{gap:9px}
+.location svg{width:19px;height:21px}
+main{display:grid;grid-template-columns:42% 50%;gap:var(--gap);position:relative;flex:1;padding-bottom:28px}
+.visual{height:clamp(215px,30vh,320px);display:flex;align-items:flex-start;flex-direction:column;justify-content:flex-end;position:relative;padding-bottom:22px;isolation:isolate}
+.still{position:absolute;inset:-78px -19% -18px -18%;z-index:-1;overflow:hidden;container-type:size}
+.still:before{content:"";position:absolute;width:max(101cqw,151cqh);height:max(67.34cqw,100.67cqh);left:50%;top:0;transform:translateX(-50%);background:url(films.png) left top/200% 200%}
+.still:after{position:absolute;inset:0;content:"";background:linear-gradient(90deg,var(--bg),#0d151d7a 22%,transparent 63%,#0d151d14 79%,var(--bg) 99%),linear-gradient(0deg,var(--bg) 3%,#0d151d99 23%,transparent 58%,#0d151d40 83%,#0d151db8)}
+h1{font:700 clamp(48px,4.5vw,72px)/1.17 "Songti SC",STSong,SimSun,serif;letter-spacing:.065em;text-shadow:0 2px 8px #0b263244}
+.visual p{margin-top:14px;color:#e1e7eb;word-spacing:.6em;letter-spacing:.03em}
+.datebar{gap:8px;margin:12px 0 21px;border-bottom:1px solid var(--line)}
+.datebar button{flex:1;min-height:59px;color:var(--sub);white-space:nowrap;position:relative;font-size:16px}
+.datebar button[aria-pressed=true]{color:var(--gold);font-weight:600}
+.datebar button[aria-pressed=true]:after{content:"";height:3px;position:absolute;inset:auto 0 -1px;background:var(--gold)}
+.sessions{display:grid;gap:9px}
+.session{display:grid;grid-template-columns:1.25fr .88fr .97fr .65fr 21px;align-items:center;gap:7px;text-align:left;width:100%;min-height:clamp(73px,9.6vh,100px);padding:10px clamp(12px,1.4vw,24px);border-radius:9px;border:1px solid var(--line);background:#ffffff03}
+.session time{font-size:clamp(26px,2.3vw,36px);font-weight:600;letter-spacing:-.025em;line-height:1.3}
+.session .available{color:var(--sub);font-size:15px}
+.session strong{font-weight:500;font-size:19px;text-align:right;padding-right:6px}
+.indicator{display:grid;place-items:center;width:19px;height:19px;border-radius:50%;border:1.5px solid #687683}
+.session[aria-pressed=true]{color:var(--gold);background:#ffda8910;border-color:var(--gold)}
+.session[aria-pressed=true] .available{color:var(--gold)}
+.session[aria-pressed=true] .indicator{border:0;background:var(--gold)}
+.session[aria-pressed=true] .indicator:after,.chosen:after{content:"";width:8px;height:4px;border:2px solid #16212c;border-top:0;border-right:0;transform:translateY(-1px) rotate(-45deg)}
+.theatre{padding-top:22px;min-width:0;align-self:start}
+.overview{padding:0 0 16px;gap:10px;border-bottom:1px solid var(--line)}
+.when{gap:12px}
+.when time,.confirm time{font:600 clamp(50px,4.6vw,76px)/1.12 "Segoe UI",sans-serif;color:var(--gold);letter-spacing:-.035em}
+.when .date{color:#fff;font-size:17px}
+.when span{line-height:1.65}
+.when small{display:block;color:var(--sub);font-size:14px}
+.hall{text-align:right;font-size:20px;font-weight:600}
+.hall small{display:block;font-weight:400;color:var(--sub);font-size:15px}
+.map{width:min(100%,clamp(470px,62vh,650px));margin:0 auto}
+.screen{position:relative;height:clamp(74px,10vh,98px);display:grid;place-items:center;color:var(--sub);font-size:13px;padding-top:13px;letter-spacing:.32em}
+.screen svg{position:absolute;inset:13px 0 0;width:100%;height:calc(100% - 12px);z-index:-1}
+.rows{display:grid;gap:0;--sw:clamp(31px,4.3vh,45px)}
+.seatrow,.columns{display:grid;grid-template-columns:.68fr repeat(6,1fr) .85fr repeat(6,1fr) .68fr;align-items:center;justify-items:center}
+.seatrow{height:min(var(--sw),3.1vw)}
+.axis,.columns{color:#94a7b7;font-size:13px;line-height:1}
+.columns{margin-top:10px}
+.seat{display:grid;place-items:center;height:100%;width:100%;min-width:0;border-radius:7px}
+.chair{position:relative;display:grid;place-items:center;width:76%;aspect-ratio:1.13;max-width:34px;border-radius:23% 23% 14% 14%;border:1.6px solid var(--free);border-bottom-width:4px;box-shadow:inset 0 -1px 0 #0d151d;background:#1a2a38}
+.sold{background:var(--sold);border-color:var(--sold);box-shadow:inset 0 -1px 0 #0d151d77}
+.chosen{background:var(--gold);border-color:var(--gold);box-shadow:inset 0 -1px 0 #0d151d63}
+.legend{justify-content:center;gap:34px;margin:26px auto 0;font-size:15px;color:#d4dfe8}
+.legend span{gap:9px}
+.legend .chair{width:20px;border-bottom-width:3px}
+.legend .chosen:after{width:6px;height:3px}
+footer{background:#131f2a;border-top:1px solid #ffffff24;position:sticky;bottom:0;z-index:3;padding-bottom:env(safe-area-inset-bottom)}
+.checkout{min-height:104px;padding-block:16px;gap:20px}
+.ticket{flex:1;gap:30px;min-width:0}
+.confirm{gap:17px;flex-shrink:0}
+.confirm time{font-size:37px}
+.confirm small{font-size:15px;color:var(--sub);display:block}
+.confirm span{font-size:18px;font-weight:600}
+.selected-seats{border-left:1px solid #ffffff30;padding-left:28px;gap:8px;min-height:42px;flex-wrap:wrap}
+.remove{display:flex;align-items:center;gap:12px;border:1px solid #445362;background:#20303e;color:#f2f6fa;padding:8px 12px;border-radius:6px;font-size:15px;white-space:nowrap}
+.remove svg{width:14px;height:14px;stroke:var(--sub);stroke-width:1.6}
+.total{gap:25px;white-space:nowrap}
+.amount{font-size:30px;font-weight:600;margin-left:12px}
+.buy{border-radius:7px;min-height:54px;background:var(--gold);color:#111e28;font-size:18px;font-weight:600;min-width:166px;padding:0 20px}
+.buy:disabled{background:#314150;color:#bac9d5}
+.empty{color:var(--sub);font-size:15px}
+dialog{max-width:calc(100% - 32px);width:440px;padding:28px;color:var(--ink);background:#14222e;border-radius:16px;border:1px solid #334654;overscroll-behavior:contain}
+dialog::backdrop{background:#02070bcc}
+dialog h2{font:700 32px SimSun,serif}dialog .top{color:var(--sub);margin-bottom:14px}
+.close{width:44px;height:44px;font-size:26px}
+dialog .when{margin:12px 0 22px}dialog .sum{padding:16px 0;border-top:1px solid var(--line);gap:12px}
+dialog .sum>span:first-child{color:var(--sub);flex-shrink:0}dialog .sum>span:last-child{text-align:right}
+dialog .buy{margin-top:12px;width:100%}
+.sr{position:absolute;clip-path:inset(50%);height:1px;width:1px;overflow:hidden}
+@media(hover:hover) and (pointer:fine){
+ .session:hover,.remove:hover{border-color:var(--gold);background:#ffda8914}
+ .datebar button:hover{color:var(--gold)}
+ .seat:enabled:hover .chair:not(.chosen){border-color:var(--gold);background:#ffda8924}
+ .buy:enabled:hover{background:#ffe6af}
+}
+@media(prefers-reduced-motion:no-preference){
+ button,.chair{transition:background-color .16s,border-color .16s,transform .16s cubic-bezier(.23,1,.32,1)}
+ .seat:active:not(:disabled) .chair,.buy:active{transform:scale(.97)}
+ dialog[open]{transition:opacity .2s,transform .25s cubic-bezier(.23,1,.32,1)}
+ @starting-style{dialog[open]{opacity:0;transform:translateY(8px) scale(.97)}}
+}
+@media(min-width:951px) and (max-height:790px){
+ header{height:64px}.theatre{padding-top:8px}.visual{height:clamp(170px,27vh,215px)}
+ .datebar{margin:4px 0 14px}.datebar button{min-height:48px}.session{min-height:68px}
+ .screen{height:61px}.seatrow{height:min(3.9vh,3vw)}.chair{max-width:27px}
+ .legend{margin-top:19px}.checkout{min-height:86px}.when time{font-size:48px}main{padding-bottom:24px}
+}
+@media(max-width:1120px){
+ :root{--pad:4%;--gap:5%}main{grid-template-columns:44% 51%}.visual p{font-size:14px}
+ .session{font-size:14px}.session .available{font-size:14px}.session strong{font-size:16px}
+ .when .date{font-size:15px}.hall{font-size:18px}.datebar button{font-size:14px}
+ .ticket{gap:18px}.selected-seats{padding-left:18px}
+}
+@media(max-width:950px){
+ :root{--pad:5%}
+ header{height:64px}.brand{font-size:19px;gap:9px}.brand svg{width:34px}.location{font-size:14px}
+ main{display:block;max-width:750px;padding-bottom:24px}
+ .visual{height:208px;padding-bottom:14px}.still{inset:-64px -5.5% -8px -5.5%}
+ .visual p{font-size:14px;margin-top:8px}
+ .datebar{margin:0 0 14px}.datebar button{min-height:48px;font-size:16px}
+ .sessions{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+ .session{display:flex;flex-direction:column;gap:3px;min-height:0;text-align:center;padding:10px 0}
+ .session time{font-size:26px}.session .indicator,.session .price{display:none}
+ .theatre{padding-top:24px}.overview{padding-bottom:10px}
+ .when time{font-size:46px}
+ .screen{height:67px}.seatrow{height:min(6.5vw,38px)}
+ .legend{margin-top:18px;font-size:14px}
+ .confirm{gap:8px;flex-wrap:wrap}.confirm span{display:none}.confirm time{font-size:27px}.confirm small{font-size:13px}
+ .checkout{gap:8px;min-height:0;flex-wrap:wrap;padding-block:10px}
+ .selected-seats{padding-left:0;border-left:none;min-height:0;gap:5px}.ticket{flex-direction:column;align-items:flex-start;gap:4px}
+ .remove{padding:4px 7px;font-size:13px;gap:5px}.remove svg{width:12px}
+ .amount{font-size:23px;margin-left:6px}.total{gap:12px}.buy{font-size:16px;min-width:128px;min-height:50px}
+}
+@media(max-width:600px){
+ .brand{font-size:17px}.brand svg{width:30px}.location{font-size:12px;gap:4px}.location svg{width:15px}
+ header{height:55px}.visual{height:130px;padding-bottom:6px}.still{inset:-55px -5.5% -5px -5.5%}
+ h1{font-size:36px}.visual p{font-size:12px;word-spacing:.24em}
+ .datebar button{font-size:13px;min-height:44px}.datebar{gap:2px;margin:6px 0 10px}
+ .sessions{gap:7px}.session time{font-size:23px}.session{padding:6px 0;gap:0;font-size:12px}.session .available{font-size:12px}
+ .theatre{padding-top:15px}.when time{font-size:41px}.hall{font-size:16px}.hall small,.when small{font-size:13px}.when{gap:8px}.when .date{font-size:14px}
+ .screen{height:50px;padding-top:14px;font-size:12px}.screen svg{inset:5px 0 0}
+ .seatrow{height:6.5vw}.chair{width:80%;border-width:1px;border-bottom-width:3px}
+ .columns,.axis{font-size:11px}.columns{margin-top:5px}
+ .legend{gap:22px;margin:16px 0 0;font-size:13px}.legend .chair{width:16px}
+ .chosen:after,.legend .chosen:after{width:5px;height:3px;border-width:0 0 1.5px 1.5px}
+ .confirm{gap:6px}.confirm time{font-size:22px}.confirm small{font-size:12px}.remove{font-size:12px}.total{gap:10px}
+ .total .pricebox{text-align:right;display:flex;flex-direction:column;line-height:1.25;font-size:13px}
+ .amount{margin:0;font-size:22px}.buy{min-width:102px;padding:0 10px;font-size:15px;min-height:47px}
+ .empty{font-size:12px}.checkout{padding-block:8px}
+ .selected-seats{flex-wrap:nowrap;max-width:100%;overflow:auto}
+ dialog .when time{font-size:44px}
+}
+@media(max-width:365px){
+ :root{--pad:3%}.datebar button{font-size:12px}.confirm small{font-size:11px}.total{gap:6px}.buy{min-width:84px;font-size:14px}
+ .confirm time{font-size:19px}.when time{font-size:35px}
+}
+
+@media(min-width:951px){
+ .selected-seats{max-height:98px;overflow-y:auto;min-width:0}
+ .visual p{word-spacing:0}
+}
+@media(max-width:950px){
+ .session .price{display:inline;font-size:14px;padding:0}
+ .session{display:grid;grid-template-columns:1fr 1fr;justify-items:center;gap:2px 4px}
+ .session time{grid-column:1/-1}
+ .session .available{grid-column:1/-1}
+ .session .price{grid-row:2;grid-column:2;justify-self:start}
+ .session span:first-of-type{justify-self:end}
+ .visual{height:162px}
+ .visual p{word-spacing:0}
+ .still{left:calc(-1 * min(5.5%,5vw));right:calc(-1 * min(5.5%,5vw))}
+}
+@media(max-width:600px){
+ .visual{height:124px}
+ .session .price{font-size:12px}
+ .session{gap:0 6px}
+ .still:before{top:14px}
+ .still:after{background:linear-gradient(90deg,#0d151d94,transparent 76%),linear-gradient(0deg,var(--bg),#0d151d99 25%,transparent 60%,#0d151d33 70%,var(--bg) 94%)}
+ .location{color:#fafcff;text-shadow:0 1px 4px #000}
+ main{padding-bottom:16px}
+ .selected-seats{scrollbar-width:thin}
+}
+@media(max-width:365px){.still{left:-3%;right:-3%}}
+@media(min-width:601px) and (max-width:950px){.seatrow{height:min(6.5vw,35px)}.session strong{font-size:14px}.chair{max-width:31px}}
+</style></head>
+<body>
+<header>
+<div class="brand"><svg viewBox="0 0 52 40" aria-hidden="true"><path d="M1 35V5h9l18 19V5h7v30h-9L8 16v19zM40 5h10v8H40zm0 11h10v8H40zm0 11h10v8H40z"/></svg>南岸电影社</div>
+<div class="location"><svg fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 20 22" aria-hidden="true"><path d="M10 20C6 15 2.5 12 2.5 8.5a7.5 7.5 0 1 1 15 0C17.5 12 14 15 10 20Z"/><circle cx="10" cy="8.5" r="2.6"/></svg>广州 · 江南西店</div>
+</header>
+<main>
+<section aria-label="放映场次">
+<div class="visual"><div class="still"></div><h1>海风来信</h1><p>爱情 / 剧情　 106 分钟　 普通话 2D</p></div>
+<div class="datebar" role="group" aria-label="放映日期"></div>
+<div class="sessions" role="group" aria-label="开场时间"></div>
+</section>
+<section class="theatre" aria-label="选择座位">
+<div class="overview"></div>
+<div class="map">
+<div class="screen"><svg preserveAspectRatio="none" viewBox="0 0 500 84" aria-hidden="true">
+<defs><linearGradient id="light" x2="0%" y2="100%"><stop stop-color="#92cdff" stop-opacity=".19"/><stop offset="1" stop-color="#83bbdf" stop-opacity="0"/></linearGradient></defs>
+<path d="M34 21 Q250 -7 466 21 L500 83 H0 Z" fill="url(#light)"/>
+<path d="M34 21 Q250 -7 466 21" fill="none" stroke="#c2dfed" stroke-width="3.5" stroke-linecap="round"/>
+</svg>银幕</div>
+<div class="rows" role="group" aria-label="座位图"></div>
+<div class="columns" aria-hidden="true"></div>
+</div>
+<div class="legend"><span><i class="chair"></i>可选</span><span><i class="chair chosen"></i>已选</span><span><i class="chair sold"></i>已售</span></div>
+</section>
+</main>
+<footer><div class="checkout">
+<div class="ticket"><div class="confirm"></div><div class="selected-seats"></div></div>
+<div class="total"><div class="pricebox"><span id="qty"></span><b class="amount"></b></div><button class="buy" id="review">核对订单</button></div>
+</div></footer>
+<dialog aria-labelledby="dialogname"><div class="top"><span id="dialogname">订单预览</span><button class="close" aria-label="关闭">×</button></div><h2>海风来信</h2><div class="details"></div><button class="buy" id="back">返回选座</button></dialog>
+<div class="sr" role="status"></div>
+<script>
+const $=sel=>document.querySelector(sel)
+const days=['12月26日 周六','12月27日 周日','12月28日 周一']
+const programme=[
+ [['13:10',1,24,38],['16:20',2,68,38],['19:40',3,37,42]],
+ [['10:25',2,84,32],['14:30',1,71,38],['20:15',3,58,42]],
+ [['12:45',1,102,32],['17:00',3,80,38],['21:10',2,65,38]]
+]
+let day=0,slot=0
+// 独立样图通过参数演示已选状态。普通打开时不预选。
+const chosen=new Set(location.search.includes('sample=1')?[60]:[])
+const current=()=>programme[day][slot]
+const seatLabel=i=>(Math.floor(i/12)+1)+'排'+(i%12+1)+'座'
+function openSeats(){
+ if(!day&&!slot)return new Set([0,1,2,3,8,9,10,11,12,13,22,23,24,35,36,47,48,59,60,61,71,84,107,119])
+ const ids=Array.from({length:120},(_,i)=>i)
+ return new Set(ids.sort((i,j)=>((i*53+slot*23+day*13)%120)-((j*53+slot*23+day*13)%120)).slice(0,current()[2]))
+}
+const datebar=$('.datebar'),times=$('.sessions'),seatmap=$('.rows'),modal=$('dialog')
+function updateSchedule(){
+ datebar.innerHTML=days.map((date,i)=>'<button data-day="'+i+'" aria-pressed="'+(day===i)+'">'+date+'</button>').join('')
+ times.innerHTML=programme[day].map(([t,h,n,p],i)=>'<button class="session" data-slot="'+i+'" aria-pressed="'+(slot===i)+'"><time>'+t+'</time><span>'+h+' 号厅</span><span class="available">余 '+n+' 座</span><strong class="price">¥ '+p+'</strong><i class="indicator"></i></button>').join('')
+ const [t,h,n,p]=current()
+ $('.overview').innerHTML='<div class="when"><time>'+t+'</time><span class="date">'+days[day]+'<small>开场时间</small></span></div><div class="hall">'+h+' 号厅<small>余 '+n+' 座</small></div>'
+ $('.confirm').innerHTML='<time>'+t+'</time><div><span>海风来信</span><small>'+days[day]+'　'+h+' 号厅</small></div>'
+ const free=openSeats()
+ let rows='',labels='<span></span>'
+ for(let i=0;i<12;i++)labels+=(i===6?'<span></span>':'')+'<span>'+(i+1)+'</span>'
+ $('.columns').innerHTML=labels+'<span></span>'
+ for(let r=0;r<10;r++){
+  const number='<span class="axis" aria-hidden="true">'+(r+1)+'</span>'
+  rows+='<div class="seatrow">'+number
+  for(let c=0;c<12;c++){
+   let i=r*12+c
+   if(c===6)rows+='<span></span>'
+   const name=seatLabel(i)+(free.has(i)?'':' 已售')
+   rows+='<button class="seat" data-seat="'+i+'" title="'+name+'" aria-label="'+name+'" '+(free.has(i)?'aria-pressed="false"':'disabled')+'><span class="chair'+(free.has(i)?'':' sold')+'"></span></button>'
+  }
+  rows+=number+'</div>'
+ }
+ seatmap.innerHTML=rows
+ updateCart()
+}
+function updateCart(){
+ const [t,h,n,p]=current(),ids=[...chosen],q=ids.length
+ for(let b of seatmap.querySelectorAll('button:enabled')){
+  const picked=chosen.has(Number(b.dataset.seat))
+  b.setAttribute('aria-pressed',picked)
+  b.firstChild.classList.toggle('chosen',picked)
+ }
+ $('.selected-seats').innerHTML=ids.map(i=>'<button class="remove" data-remove="'+i+'" aria-label="取消'+seatLabel(i)+'">'+seatLabel(i)+'<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3 3 13"/></svg></button>').join('')||'<span class="empty">未选座</span>'
+ $('#qty').textContent=q+' 张'
+ $('.amount').textContent='¥ '+(p*q)
+ $('#review').disabled=!q
+ $('.sr').textContent=days[day]+t+'开场，'+h+'号厅，已选'+q+'张，合计'+p*q+'元'
+}
+function switchShow(d,s,attr){
+ if(d===day&&s===slot)return
+ day=d;slot=s;chosen.clear();updateSchedule()
+ $('['+attr+'="'+(attr==='data-day'?day:slot)+'"]').focus({preventScroll:true})
+}
+datebar.onclick=e=>{const b=e.target.closest('button');if(b&&+b.dataset.day!==day)switchShow(+b.dataset.day,0,'data-day')}
+times.onclick=e=>{const b=e.target.closest('button');if(b)switchShow(day,+b.dataset.slot,'data-slot')}
+seatmap.onclick=e=>{
+ const b=e.target.closest('button:enabled');if(!b)return
+ const i=+b.dataset.seat
+ if(chosen.has(i))chosen.delete(i);else chosen.add(i)
+ updateCart()
+}
+$('.selected-seats').onclick=e=>{
+ const b=e.target.closest('button');if(!b)return
+ const i=+b.dataset.remove
+ chosen.delete(i);updateCart();$('[data-seat="'+i+'"]').focus({preventScroll:true})
+}
+seatmap.onkeydown=e=>{
+ const dir={ArrowLeft:-1,ArrowRight:1,ArrowUp:-12,ArrowDown:12}[e.key]
+ if(!dir||e.ctrlKey||e.altKey||e.metaKey||e.isComposing)return
+ e.preventDefault()
+ const i=+e.target.dataset.seat
+ for(let j=i+dir;j>=0&&j<120;j+=dir){
+  if(Math.abs(dir)===1&&Math.floor(j/12)!==Math.floor(i/12))break
+  const b=$('[data-seat="'+j+'"]')
+  if(!b.disabled){b.focus();break}
+ }
+}
+$('#review').onclick=()=>{
+ const [t,h,n,p]=current()
+ $('.details').innerHTML='<div class="when"><time>'+t+'</time><span>'+days[day]+'<small>开场时间</small></span></div>'+
+ [['影院','广州 · 江南西店　'+h+' 号厅'],['座位',[...chosen].map(seatLabel).join('、')],['合计',chosen.size+' 张　¥ '+chosen.size*p]].map(([key,val])=>'<div class="sum"><span>'+key+'</span><span>'+val+'</span></div>').join('')
+ if(!modal.open)modal.showModal()
+}
+$('.close').onclick=$('#back').onclick=()=>modal.close()
+updateSchedule()
+</script></body></html>

@@ -1,0 +1,57 @@
+{
+  "widths": [
+    390,
+    800,
+    1280
+  ],
+  "interactive": true,
+  "checks": 531,
+  "issues": [],
+  "screens": [
+    "390-page.png",
+    "390-detail.png",
+    "800-page.png",
+    "800-detail.png",
+    "1280-page.png",
+    "1280-detail.png"
+  ],
+  "changes": [
+    {
+      "file": "390-page.png",
+      "pixels": 0,
+      "percent": 0,
+      "sizeChanged": false
+    },
+    {
+      "file": "390-detail.png",
+      "pixels": 0,
+      "percent": 0,
+      "sizeChanged": false
+    },
+    {
+      "file": "800-page.png",
+      "pixels": 42338,
+      "percent": 6.226,
+      "sizeChanged": false
+    },
+    {
+      "file": "800-detail.png",
+      "pixels": 6921,
+      "percent": 1.018,
+      "sizeChanged": false
+    },
+    {
+      "file": "1280-page.png",
+      "pixels": 0,
+      "percent": 0,
+      "sizeChanged": false
+    },
+    {
+      "file": "1280-detail.png",
+      "pixels": 0,
+      "percent": 0,
+      "sizeChanged": false
+    }
+  ],
+  "blocked": 0
+}

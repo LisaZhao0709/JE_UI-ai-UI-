@@ -1,0 +1,9 @@
+{
+  "ready":"#list .row",
+  "rows":"#list .row",
+  "expected":["海风来信","南方慢车","银幕之外","午夜航线"],
+  "badge":".flag",
+  "exceptions":[1],
+  "next":"#next",
+  "text":{"aside b":"318","#list .row:nth-child(2) strong":"42 张"}
+}
