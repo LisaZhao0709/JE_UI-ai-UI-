@@ -2,6 +2,8 @@
 
 减少 AI 生成界面的模板感，提供贴合业务的设计建议。仓库包含中文 Skill **Design Ensemble**、独立提示词和影院交互示例。
 
+欢迎大家试用 JE_UI，也欢迎在 [Issues 留下建议](https://github.com/LisaZhao0709/JE_UI-ai-UI-/issues/new?template=feedback.md)。我们尤其想知道，哪些设计让你少点了几次，哪些地方仍然像套用模板，以及 AI 在哪一步误解了你的需求。
+
 [下载 Skill](https://github.com/LisaZhao0709/JE_UI-ai-UI-/raw/refs/heads/main/design-ensemble.zip) · [查看设计规则](skills/design-ensemble/SKILL.md) · [复制提示词](prompt.txt) · [来源与许可](skills/design-ensemble/NOTICE.md)
 
 ## 同一家影院，两种操作场景
@@ -66,6 +68,29 @@ node ../../tests/regression.mjs
 800 像素宽度下，异常标签的百分比单独换行。为片名列设置最小宽度，标签保持单行，并增加标签换行检查。复测 390、800、1280 三个宽度，手机与桌面截图保持不变。洋红色表示发生变化的像素，视觉质量仍需看原图。
 
 [修改前](demo/review/before.png) · [修改后](demo/review/after.png) · [像素差异](demo/review/diff.png)
+
+## 试用与反馈
+
+可以先用熟悉的页面试一次。给 AI 一张截图或一段代码，说清谁在用、希望完成什么，再看看改动有没有解决问题。
+
+欢迎分享实际使用中的问题、设计建议或改进前后的对比图。只写一句感受也可以。提交前请遮住姓名、联系方式、订单号和其他私人信息。
+
+[提交反馈](https://github.com/LisaZhao0709/JE_UI-ai-UI-/issues/new?template=feedback.md) · [查看已有讨论](https://github.com/LisaZhao0709/JE_UI-ai-UI-/issues)
+
+## 特别感谢
+
+非常感谢以下项目的作者、维护者和贡献者。你们公开的设计经验、代码和示例，让我们能把界面设计、数据分析与实际操作验证结合起来。欢迎大家访问原仓库，了解和试用各个项目。
+
+| 项目 | 在 JE_UI 中的使用方式 |
+| --- | --- |
+| [Anthropic / frontend-design](https://github.com/anthropics/skills/tree/main/skills/frontend-design) | 选用排版与页面结构指导，帮助确定视觉层级。 |
+| [Leonxlnx / taste-skill](https://github.com/Leonxlnx/taste-skill) | 参考视觉方案探索方法，改编两期数据比较模块。 |
+| [Paul Bakaus / impeccable](https://github.com/pbakaus/impeccable) | 选用操作和表单文案指导，帮助精简界面文字。 |
+| [Emil Kowalski / emil-design-eng](https://github.com/emilkowalski/skills/tree/main/skills/emil-design-eng) | 选用按钮按压和弹窗的 CSS 动效示例。 |
+| [Vercel Labs / web-design-guidelines](https://github.com/vercel-labs/agent-skills/tree/main/skills/web-design-guidelines) | 参考键盘操作、焦点与可访问性检查思路，检查脚本独立实现。 |
+| [Otabek Abdiraimov / dashboard-design-skill](https://github.com/abdiraimov-otabek/dashboard-design-skill) | 选用图表编码表，参考独立核对数据的测试方法。 |
+
+具体版本、引用文件和改动见[来源记录](skills/design-ensemble/NOTICE.md)。
 
 ## 许可
 
